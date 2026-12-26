@@ -1,0 +1,14 @@
+name: Dựng ISO MTcore
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: sed -i 's/\r$//' build.sh
+      - run: docker run --rm --privileged -v "$PWD:/out" debian:trixie bash /out/build.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: MTcore-iso
+          path: MTcore-0.1-amd64.iso
+          compression-level: 0
